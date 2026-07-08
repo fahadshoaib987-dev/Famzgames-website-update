@@ -1,0 +1,32 @@
+<svg viewBox="0 0 1200 1200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d2ff" />
+      <stop offset="50%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#032b80" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="2" fill="#ffffff" fill-opacity="0.06" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="1200" fill="url(#bg)" />
+  <rect width="1200" height="1200" fill="url(#dots)" />
+  <rect width="1200" height="1200" fill="url(#glow)" />
+
+  <g transform="translate(600,470)" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="120" stroke-opacity="0.35" />
+    <path d="M -36 -55 L -36 55 L 58 0 Z" fill="#ffffff" fill-opacity="0.9" stroke="none" />
+  </g>
+
+  <text x="600" y="700" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="40" letter-spacing="10" fill="#ffffff" fill-opacity="0.92">
+    COMING SOON
+  </text>
+  <text x="600" y="752" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="500" font-size="24" letter-spacing="2" fill="#ffffff" fill-opacity="0.55">
+    Famz Bop is in development
+  </text>
+</svg>
