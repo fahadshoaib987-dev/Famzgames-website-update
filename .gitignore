@@ -5,3 +5,7 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Python cache (image scripts)
+__pycache__/
+*.pyc

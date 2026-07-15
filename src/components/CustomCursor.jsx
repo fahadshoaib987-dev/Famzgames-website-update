@@ -4,9 +4,11 @@ import { useApp } from '../context/AppContext';
 export default function CustomCursor() {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
-  const { setMouse } = useApp();
+  const { mouseRef } = useApp();
 
   useEffect(() => {
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+
     const dot = dotRef.current;
     const ring = ringRef.current;
     if (!dot || !ring) return;
@@ -21,10 +23,9 @@ export default function CustomCursor() {
       my = e.clientY;
       dot.style.left = `${mx}px`;
       dot.style.top = `${my}px`;
-      setMouse({
-        x: (e.clientX / window.innerWidth - 0.5) * 2,
-        y: -(e.clientY / window.innerHeight - 0.5) * 2,
-      });
+      // Write to a ref (no React re-render) for the WebGL parallax to read.
+      mouseRef.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseRef.current.y = -(e.clientY / window.innerHeight - 0.5) * 2;
     };
 
     const onEnter = () => {
@@ -54,7 +55,7 @@ export default function CustomCursor() {
     return () => {
       window.removeEventListener('mousemove', onMove);
     };
-  }, [setMouse]);
+  }, [mouseRef]);
 
   return (
     <>

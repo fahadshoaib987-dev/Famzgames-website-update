@@ -42,17 +42,6 @@ export const games = [
   },
   {
     id: 3,
-    title: 'Famz Bop',
-    tagline: 'In development',
-    description:
-      "Famz Bop is our next release, currently in development. Check back soon for gameplay details, screenshots, and a launch date.",
-    image: '/games/famz-bop-placeholder.svg',
-    genre: 'Coming Soon',
-    color: '#60a5fa',
-    accent: '#1e40af',
-  },
-  {
-    id: 4,
     title: 'Pocket Blackjack',
     tagline: 'Casino, Card, Blackjack',
     description:
@@ -72,7 +61,7 @@ export const games = [
     accent: '#00d2ff',
   },
   {
-    id: 5,
+    id: 4,
     title: 'Dodge And Survive',
     tagline: 'Dodge enemies, collect gems, stay alive.',
     description:
@@ -114,6 +103,58 @@ export const values = [
     description: 'We are gamers creating games for gamers.',
     icon: 'gamepad',
   },
+];
+
+export const services = [
+  {
+    id: 'custom-dev',
+    title: 'Custom Game Development',
+    description:
+      'Full mobile and web games built from your idea — concept, code, polish, and launch-ready builds.',
+    icon: 'code',
+  },
+  {
+    id: 'design',
+    title: 'Game Design & Prototyping',
+    description:
+      'Core loops, levels, and playable prototypes so you can test the fun before full production.',
+    icon: 'pen',
+  },
+  {
+    id: 'art-ui',
+    title: 'Art, UI & Branding',
+    description:
+      'Icons, HUD, menus, and visual identity that match your genre and feel premium on every screen.',
+    icon: 'palette',
+  },
+  {
+    id: 'publish',
+    title: 'Store Publishing',
+    description:
+      'Play Store & App Store setup, listings, assets, and release support so your game goes live cleanly.',
+    icon: 'rocket',
+  },
+  {
+    id: 'web-port',
+    title: 'Web & Hybrid Ports',
+    description:
+      'HTML5 / WebView wrappers and browser builds so players can try your game instantly online.',
+    icon: 'globe',
+  },
+  {
+    id: 'support',
+    title: 'Updates & Live Ops',
+    description:
+      'Post-launch fixes, content updates, and performance tuning to keep players coming back.',
+    icon: 'wrench',
+  },
+];
+
+export const serviceProcess = [
+  { step: '01', title: 'Brief', text: 'Share your idea, audience, and goals.' },
+  { step: '02', title: 'Prototype', text: 'We build a playable core loop to validate the fun.' },
+  { step: '03', title: 'Produce', text: 'Full development, art, and polish with clear milestones.' },
+  { step: '04', title: 'Launch', text: 'Ship to stores or web — then iterate with players.' },
 ];
 
 // Add real, confirmed account URLs here to show social icons in the footer again.

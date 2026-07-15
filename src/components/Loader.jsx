@@ -8,7 +8,7 @@ export default function Loader() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      progressRef.current += Math.random() * 18 + 5;
+      progressRef.current += Math.random() * 30 + 22;
       const bar = document.getElementById('loader-bar');
       const pct = document.getElementById('loader-pct');
       if (bar) bar.style.width = `${Math.min(progressRef.current, 100)}%`;
@@ -16,9 +16,9 @@ export default function Loader() {
 
       if (progressRef.current >= 100) {
         clearInterval(interval);
-        setTimeout(finishLoading, 500);
+        setTimeout(finishLoading, 150);
       }
-    }, 120);
+    }, 55);
     return () => clearInterval(interval);
   }, [finishLoading]);
 
@@ -28,7 +28,7 @@ export default function Loader() {
         <motion.div
           className="loader"
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
         >
           <div className="loader__aurora" aria-hidden="true">
             <div className="loader__blob loader__blob--1" />

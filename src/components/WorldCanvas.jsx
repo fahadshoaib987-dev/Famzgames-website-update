@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { useApp } from '../context/AppContext';
 
 function ParticleNebula() {
-  const count = 2000;
+  const count = 900;
   const ref = useRef();
 
   const [positions, colors] = useMemo(() => {
@@ -47,11 +47,12 @@ function ParticleNebula() {
 }
 
 function SceneContent() {
-  const { mouse } = useApp();
+  const { mouseRef } = useApp();
   const { camera } = useThree();
   const target = useRef({ x: 0, y: 0, z: 10 });
 
   useFrame(() => {
+    const mouse = mouseRef.current;
     target.current.x = mouse.x * 1.5;
     target.current.y = mouse.y * 1.0 + 0.5;
     target.current.z = 10;
@@ -71,7 +72,7 @@ function SceneContent() {
       <pointLight position={[0, -10, 10]} intensity={1} color="#1e40af" />
 
       <ParticleNebula />
-      <Stars radius={100} depth={80} count={3500} factor={4} saturation={0.8} fade speed={0.25} />
+      <Stars radius={100} depth={80} count={1500} factor={4} saturation={0.8} fade speed={0.25} />
 
       <EffectComposer>
         <Bloom intensity={0.3} luminanceThreshold={0.15} luminanceSmoothing={0.85} mipmapBlur />
@@ -86,7 +87,7 @@ export default function WorldCanvas() {
     <div className="world-canvas" id="world-canvas">
       <Canvas
         camera={{ position: [0, 1, 10], fov: 50 }}
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
         <SceneContent />

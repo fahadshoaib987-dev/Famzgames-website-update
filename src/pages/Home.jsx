@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, Zap } from 'lucide-react';
+import { ArrowRight, Sparkles, Zap, Code2, PenTool, Palette } from 'lucide-react';
 import HeroSlider from '../components/HeroSlider';
 import GameCarousel from '../components/GameCarousel';
 import StatsBar from '../components/StatsBar';
@@ -9,20 +9,29 @@ import Marquee from '../components/Marquee';
 import Reveal from '../components/Reveal';
 import { games } from '../data/content';
 import { getGameImage } from '../utils/gameImage';
-import WorldCanvas from '../components/WorldCanvas';
+
+// WebGL (three.js) is heavy — load it only when we actually render it.
+const WorldCanvas = lazy(() => import('../components/WorldCanvas'));
 
 export default function Home() {
   const [allowCanvas, setAllowCanvas] = useState(false);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setAllowCanvas(!reduceMotion);
+    const isMobile =
+      window.matchMedia('(max-width: 900px)').matches ||
+      window.matchMedia('(pointer: coarse)').matches;
+    setAllowCanvas(!reduceMotion && !isMobile);
   }, []);
 
   return (
     <div className="home">
       <section className="hero hero--split">
-        {allowCanvas && <WorldCanvas />}
+        {allowCanvas && (
+          <Suspense fallback={null}>
+            <WorldCanvas />
+          </Suspense>
+        )}
         <div className="hero__orbs" aria-hidden="true">
           <div className="hero__orb hero__orb--1" />
           <div className="hero__orb hero__orb--2" />
@@ -195,6 +204,52 @@ export default function Home() {
               <span className="btn__bg" />
               <span className="btn__text">
                 View All Games <ArrowRight size={18} />
+              </span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section section--glass" id="services">
+        <div className="container">
+          <Reveal>
+            <div className="section__header">
+              <span className="section__eyebrow">Studio Offerings</span>
+              <h2 className="section__title">
+                Game Creation <span className="text-accent">Services</span>
+              </h2>
+              <p className="section__desc">
+                Need a custom game built? We design, develop, and ship for mobile and web.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="services-grid services-grid--preview">
+            {[
+              { title: 'Custom Game Development', text: 'Full builds from idea to launch-ready.', icon: Code2 },
+              { title: 'Design & Prototyping', text: 'Playable cores that prove the fun early.', icon: PenTool },
+              { title: 'Art, UI & Branding', text: 'Icons, menus, and polish that feel premium.', icon: Palette },
+            ].map((item, i) => {
+              const Icon = item.icon;
+              return (
+                <Reveal key={item.title} delay={i * 0.08}>
+                  <div className="service-card">
+                    <div className="service-card__icon">
+                      <Icon size={22} />
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          <Reveal className="section__cta-wrap">
+            <Link to="/services" className="btn btn--primary interactive">
+              <span className="btn__bg" />
+              <span className="btn__text">
+                View All Services <ArrowRight size={18} />
               </span>
             </Link>
           </Reveal>

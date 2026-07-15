@@ -6,6 +6,7 @@ import { Menu, X } from 'lucide-react';
 const links = [
   { name: 'Home', path: '/' },
   { name: 'Games', path: '/games' },
+  { name: 'Services', path: '/services' },
   { name: 'About', path: '/about' },
   { name: 'Contact', path: '/contact' },
 ];

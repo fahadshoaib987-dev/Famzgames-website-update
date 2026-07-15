@@ -1,26 +1,57 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Mail, MapPin, Phone, Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import Reveal from '../components/Reveal';
 
+const CONTACT_EMAIL = 'info@famzgames.com';
 const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
+function topicLabel(value) {
+  const labels = {
+    'game-creation': 'Game Creation Services',
+    general: 'General Inquiry',
+    partnership: 'Partnership',
+    press: 'Press & Media',
+    support: 'Game Support',
+  };
+  return labels[value] || value || 'General Inquiry';
+}
+
+function openMailto({ name, email, subject, message }) {
+  const mailSubject = encodeURIComponent(`[${topicLabel(subject)}] Message from ${name}`);
+  const mailBody = encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\nTopic: ${topicLabel(subject)}\n\n${message}`
+  );
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
+}
+
 export default function Contact() {
+  const location = useLocation();
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
-  const [status, setStatus] = useState('idle'); // idle | loading | sent | error
+  const [status, setStatus] = useState('idle'); // idle | loading | sent | error | mailto
+
+  useEffect(() => {
+    const service = location.state?.service;
+    if (service) {
+      setForm((prev) => ({
+        ...prev,
+        subject: 'game-creation',
+        message: prev.message || `I'm interested in: ${service}`,
+      }));
+    }
+  }, [location.state]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setStatus('loading');
 
+    // No API key configured — open the user's mail app so the form still works.
     if (!WEB3FORMS_ACCESS_KEY) {
-      console.error(
-        'Missing VITE_WEB3FORMS_ACCESS_KEY. Get a free key at https://web3forms.com and set it in your .env file.'
-      );
-      setStatus('error');
+      openMailto(form);
+      setStatus('mailto');
+      setTimeout(() => setStatus('idle'), 6000);
       return;
     }
-
-    setStatus('loading');
 
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
@@ -28,11 +59,11 @@ export default function Contact() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `[${form.subject || 'General Inquiry'}] New message from ${form.name}`,
+          subject: `[${topicLabel(form.subject)}] New message from ${form.name}`,
           from_name: 'FAMZ Games Website',
           name: form.name,
           email: form.email,
-          topic: form.subject,
+          topic: topicLabel(form.subject),
           message: form.message,
         }),
       });
@@ -43,10 +74,14 @@ export default function Contact() {
         setForm({ name: '', email: '', subject: '', message: '' });
         setTimeout(() => setStatus('idle'), 4000);
       } else {
-        setStatus('error');
+        openMailto(form);
+        setStatus('mailto');
+        setTimeout(() => setStatus('idle'), 6000);
       }
     } catch {
-      setStatus('error');
+      openMailto(form);
+      setStatus('mailto');
+      setTimeout(() => setStatus('idle'), 6000);
     }
   };
 
@@ -101,6 +136,7 @@ export default function Contact() {
                     onChange={(e) => setForm({ ...form, subject: e.target.value })}
                   >
                     <option value="">Select a topic</option>
+                    <option value="game-creation">Game Creation Services</option>
                     <option value="general">General Inquiry</option>
                     <option value="partnership">Partnership</option>
                     <option value="press">Press & Media</option>
@@ -141,7 +177,15 @@ export default function Contact() {
                   <p className="form-error" role="alert">
                     <AlertCircle size={15} />
                     Something went wrong. Please try again or email us directly at{' '}
-                    <a href="mailto:info@famzgames.com">info@famzgames.com</a>.
+                    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                  </p>
+                )}
+
+                {status === 'mailto' && (
+                  <p className="form-hint" role="status">
+                    <CheckCircle size={15} />
+                    Opening your email app to send the message to {CONTACT_EMAIL}. If it doesn’t open,
+                    email us directly.
                   </p>
                 )}
               </form>
@@ -156,8 +200,8 @@ export default function Contact() {
                   </div>
                   <div>
                     <strong>Email</strong>
-                    <a href="mailto:info@famzgames.com" className="interactive">
-                      info@famzgames.com
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="interactive">
+                      {CONTACT_EMAIL}
                     </a>
                   </div>
                 </div>
@@ -191,19 +235,12 @@ export default function Contact() {
         </div>
       </section>
 
-      <AnimatePresence>
-        {status === 'sent' && (
-          <motion.div
-            className="toast"
-            initial={{ opacity: 0, y: 30, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.9 }}
-          >
-            <CheckCircle size={20} />
-            Message sent successfully!
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {status === 'sent' && (
+        <div className="toast">
+          <CheckCircle size={20} />
+          Message sent successfully!
+        </div>
+      )}
     </div>
   );
 }

@@ -1,9 +1,30 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
+
+function shouldReduceMotionFx() {
+  return (
+    window.matchMedia('(max-width: 900px)').matches ||
+    window.matchMedia('(pointer: coarse)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
 
 export default function Reveal({ children, delay = 0, direction = 'up', className = '' }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const inView = useInView(ref, { once: true, margin: '-40px' });
+  const [plain, setPlain] = useState(true);
+
+  useEffect(() => {
+    setPlain(shouldReduceMotionFx());
+  }, []);
+
+  if (plain) {
+    return (
+      <div ref={ref} className={className}>
+        {children}
+      </div>
+    );
+  }
 
   const variants = {
     hidden: {
